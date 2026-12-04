@@ -1,0 +1,18 @@
+services:
+  car-rental-app:
+    build: .
+    container_name: car-rental-app
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      DB_URL: jdbc:mysql://host.docker.internal:3306/car_booking_db
+    extra_hosts:
+      - "host.docker.internal:192.168.160.1"
+    volumes:
+      - car_rental_uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  car_rental_uploads:
